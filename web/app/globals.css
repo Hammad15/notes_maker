@@ -1,0 +1,184 @@
+:root {
+  color-scheme: dark;
+  --bg: oklch(0 0 0);
+  --ink: oklch(0.96 0 0);
+  --muted: oklch(0.72 0.02 305);
+  --line: oklch(0.5 0.04 305);
+  --accent: oklch(0.78 0.13 305);
+  --button: oklch(0.48 0.14 305);
+  --button-ink: oklch(0.97 0.01 305);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top left, oklch(0.22 0.05 305) 0%, transparent 46%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.page {
+  width: min(44rem, calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding: 4.75rem 0 5.5rem;
+}
+
+header,
+main {
+  margin: 0;
+  padding: 0;
+}
+
+.product {
+  position: relative;
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+
+.product [aria-hidden="true"] {
+  text-transform: uppercase;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, "Iowan Old Style", Palatino, serif;
+  font-size: clamp(2.15rem, 5.4vw, 3.45rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+h1 .accent {
+  color: var(--accent);
+}
+
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.1rem;
+}
+
+.downloads a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.85rem;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--button-ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.downloads a.quiet {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.downloads a:hover {
+  transform: translateY(-1px);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: CanvasText;
+  }
+}
+
+.lede {
+  max-width: 38rem;
+  margin: 1rem 0 0;
+  font-size: 1.15rem;
+}
+
+.fine {
+  max-width: 38rem;
+  margin: 0.95rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.shots {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.shots figure {
+  margin: 0;
+}
+
+.shots img,
+.shots video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--bg);
+}
+
+.shots figcaption {
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+section {
+  margin-top: 3.4rem;
+}
+
+h2 {
+  margin: 0 0 0.85rem;
+  font-family: Georgia, "Iowan Old Style", Palatino, serif;
+  font-size: 1.7rem;
+  font-weight: 500;
+}
+
+ol {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+li + li {
+  margin-top: 0.6rem;
+}
+
+section p {
+  max-width: 38rem;
+  margin: 0;
+}
