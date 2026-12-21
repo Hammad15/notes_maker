@@ -24,6 +24,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: desktop/package-lock.json
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
@@ -31,15 +32,18 @@ jobs:
       - name: Cache Rust build output
         uses: Swatinem/rust-cache@v2
         with:
-          workspaces: src-tauri
+          workspaces: desktop/src-tauri
 
       - name: Install npm packages
+        working-directory: desktop
         run: npm ci
 
       - name: Build the unsigned disk image
+        working-directory: desktop
         run: npm run tauri -- build --bundles dmg --no-sign
 
       - name: Upload the disk image
+        working-directory: desktop
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}

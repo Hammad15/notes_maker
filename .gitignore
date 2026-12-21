@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Local crash dump and downloaded speech or notes models
+bash.exe.stackdump
+*.gguf
+ggml-*.bin
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
